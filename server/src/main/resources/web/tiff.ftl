@@ -37,7 +37,7 @@
         var reg = new RegExp(str + "$");
         return reg.test(this);
     }
-    var url = '${finalUrl}';
+    var url = '${finalUrl?js_string}';
     var baseUrl = '${baseUrl}'.endsWithh('/') ? '${baseUrl}' : '${baseUrl}' + '/';
     if (!url.startsWithh(baseUrl)) {
         url = baseUrl + 'getCorsFile?urlPath=' + encodeURIComponent(Base64.encode(url));

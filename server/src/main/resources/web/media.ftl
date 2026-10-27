@@ -95,7 +95,7 @@
 			'音频解码：':'{audioDecodedByteCount} Byte',
 			'视频解码：':'{videoDecodedByteCount} Byte',
 		},
-		video:'${mediaUrl}'//视频地址
+		video:'${mediaUrl?js_string}'//视频地址
 			};
 			var player=new ckplayer(videoObject)//调用播放器并赋值给变量player
 			  		 /*初始化水印*/
