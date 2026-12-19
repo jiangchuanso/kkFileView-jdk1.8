@@ -45,6 +45,10 @@ public class FtpUtils {
         String host = url.getHost();
         int port = (url.getPort() == -1) ? url.getDefaultPort() : url.getPort();
         String remoteFilePath = url.getPath();
+        validateCommandArgument(remoteFilePath);
+        validateCommandArgument(username);
+        validateCommandArgument(password);
+        validateCommandArgument(new String(remoteFilePath.getBytes(controlEncoding), StandardCharsets.ISO_8859_1));
         LOGGER.debug("FTP connection url:{}, username:{}, password:{}, controlEncoding:{}, localFilePath:{}", ftpUrl, username, password, controlEncoding, localFilePath);
         FTPClient ftpClient = connect(host, port, username, password, controlEncoding);
         OutputStream outputStream = Files.newOutputStream(Paths.get(localFilePath));
@@ -55,5 +59,11 @@ public class FtpUtils {
         outputStream.close();
         ftpClient.logout();
         ftpClient.disconnect();
+    }
+
+    private static void validateCommandArgument(String value) throws IOException {
+        if (value != null && value.chars().anyMatch(c -> c < 0x20 || c == 0x7f)) {
+            throw new IOException("FTP command arguments must not contain control characters");
+        }
     }
 }

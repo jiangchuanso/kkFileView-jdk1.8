@@ -52,15 +52,13 @@
      *加载普通文本
      */
     function loadText() {
-        var base64data = $("#textData").val()
-        var textData = Base64.decode(base64data);
-
-        var textPreData = "<pre><code>" + textData + "</code></pre>";
-        $("#code").append(textPreData);
-        document.querySelectorAll('div.code').forEach(block => {
-            // then highlight each
-            hljs.highlightBlock(block);
-        });
+        var textData = Base64.decode($("#textData").val());
+        var code = document.createElement("code");
+        code.textContent = textData;
+        var pre = document.createElement("pre");
+        pre.appendChild(code);
+        document.getElementById("code").appendChild(pre);
+        hljs.highlightBlock(code);
     }
 
 </script>
